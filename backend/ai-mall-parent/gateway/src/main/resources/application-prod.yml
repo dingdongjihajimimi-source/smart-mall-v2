@@ -1,0 +1,8 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:ai-mall-nacos:8848}
+  
+  redis:
+    host: ${REDIS_HOST:ai-mall-redis}

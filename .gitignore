@@ -1,0 +1,27 @@
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Maven
+target/
+**/target/
+*.class
+
+# Logs
+logs/
+*.log
+
+# Docker Data & Logs (Do not commit persistent data!)
+docker/**/data/
+docker/**/logs/
+docker/mysql/conf/
+# Exception for init scripts
+!docker/mysql/init/
+
+# Elasticsearch plugins (if downloaded efficiently)
+docker/elasticsearch/plugins/
+
+# Local env files
+.env
