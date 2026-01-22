@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  ai-service:
+    build: 
+      context: ../backend/python-ai-service
+      dockerfile: Dockerfile
+    container_name: ai-mall-ai-service
+    restart: always
+    ports:
+      - "8084:8084"
+    environment:
+      - NACOS_SERVER_ADDR=ai-mall-nacos:8848
+      - SERVICE_IP=ai-mall-ai-service
+      - TZ=Asia/Shanghai
+    depends_on:
+      nacos:
+        condition: service_healthy
+    networks:
+      - ai-mall-network

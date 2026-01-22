@@ -19,7 +19,7 @@
         <module>auth-service</module>
         <module>customer-service</module>
         <module>admin-service</module>
-        <module>ai-service</module>
+        <!-- ai-service 已迁移到 Python (backend/ai-service-python) -->
     </modules>
 
     <properties>

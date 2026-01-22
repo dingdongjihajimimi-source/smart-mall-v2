@@ -41,11 +41,11 @@ spring:
           filters:
             - StripPrefix=1
         
-        # AI Service Routes
+        # AI Service Routes (Python FastAPI)
         - id: ai-service
-          uri: lb://ai-service
+          uri: http://localhost:8085
           predicates:
-            - Path=/api/ai/**
+            - Path=/api/ai/**,/ai-service/**
           filters:
             - StripPrefix=1
       

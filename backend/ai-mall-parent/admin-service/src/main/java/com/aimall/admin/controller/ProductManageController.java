@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * 商品管理控制器 - B端
  */
@@ -22,8 +27,19 @@ public class ProductManageController {
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size) {
         log.info("Admin getting product list - page: {}, size: {}", page, size);
-        // TODO: 实现商品列表查询（包括下架商品）
-        return Result.success("商品列表查询成功");
+        // Mock data
+        List<Map<String, Object>> mockList = new ArrayList<>();
+        for (int i = 1; i <= 5; i++) {
+            Map<String, Object> product = new HashMap<>();
+            product.put("id", i);
+            product.put("name", "Mock商品" + i);
+            product.put("price", 99.9 + i);
+            product.put("stock", 100 + i * 10);
+            product.put("description", "这是一个模拟商品数据 " + i);
+            product.put("status", i % 2); // 1: 上架, 0: 下架
+            mockList.add(product);
+        }
+        return Result.success(mockList);
     }
     
     /**

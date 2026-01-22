@@ -1,0 +1,33 @@
+// Element Plus theme customization
+@forward 'element-plus/theme-chalk/src/common/var.scss' with ($colors: ('primary': ('base': #667eea,
+        ),
+        'success': ('base': #43e97b,
+        ),
+        'warning': ('base': #ffc837,
+        ),
+        'danger': ('base': #f5576c,
+        ),
+        'info': ('base': #6b7280,
+        ),
+    ),
+    $border-radius: ('base': 12px,
+        'small': 8px,
+        'round': 24px,
+        'circle': 50%,
+    ));
+
+// Custom overrides
+:root {
+    --el-color-primary: #667eea;
+    --el-color-primary-light-3: rgba(102, 126, 234, 0.3);
+    --el-color-primary-light-5: rgba(102, 126, 234, 0.5);
+    --el-color-primary-light-7: rgba(102, 126, 234, 0.7);
+    --el-color-primary-light-8: rgba(102, 126, 234, 0.8);
+    --el-color-primary-light-9: rgba(102, 126, 234, 0.9);
+    --el-color-primary-dark-2: #5568d3;
+
+    --el-border-radius-base: 12px;
+    --el-border-radius-small: 8px;
+    --el-border-radius-round: 24px;
+    --el-border-radius-circle: 50%;
+}
