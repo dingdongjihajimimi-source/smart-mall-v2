@@ -43,15 +43,18 @@ public class SecurityConfig {
             .sessionManagement(session -> 
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             
-            // Configure authorization
+            // Configure authorization with role-based rules
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints
+                // Public endpoints - anyone can access
                 .requestMatchers(
                     "/auth/login",
                     "/auth/register",
                     "/auth/refresh-token",
-                    "/actuator/**"
+                    "/actuator/**",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**"
                 ).permitAll()
+                
                 // All other requests need authentication
                 .anyRequest().authenticated()
             );

@@ -8,6 +8,17 @@ spring:
   profiles:
     active: dev
   
+  springdoc:
+    swagger-ui:
+      urls:
+        - name: auth-service
+          url: /api/auth/v3/api-docs
+        - name: customer-service
+          url: /api/customer/v3/api-docs
+        - name: admin-service
+          url: /api/admin/v3/api-docs
+      path: /swagger-ui.html
+  
   cloud:
     nacos:
       discovery:

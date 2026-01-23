@@ -13,7 +13,7 @@ echo "🚀 启动 ${APP_NAME} (轻奢移动商城)..."
 export NVM_DIR="$HOME/.nvm"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
     \. "$NVM_DIR/nvm.sh"
-    nvm use 20 > /dev/null
+    nvm use 22 > /dev/null
 fi
 
 # 2. 智能依赖检测

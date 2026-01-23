@@ -41,10 +41,10 @@
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
-        <!-- MyBatis-Plus Annotations -->
+        <!-- MyBatis-Plus Core (includes annotations and FieldFill) -->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-annotation</artifactId>
+            <artifactId>mybatis-plus-core</artifactId>
             <version>3.5.9</version>
         </dependency>
     </dependencies>

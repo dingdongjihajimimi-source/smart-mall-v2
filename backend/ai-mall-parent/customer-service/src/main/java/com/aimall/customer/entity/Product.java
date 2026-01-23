@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("product")
+@TableName(value = "product", autoResultMap = true)
 public class Product extends BaseEntity {
     
     @TableId(type = IdType.AUTO)
@@ -39,19 +39,49 @@ public class Product extends BaseEntity {
      * 商品价格
      */
     private BigDecimal price;
+
+    /**
+     * 原价
+     */
+    private BigDecimal originalPrice;
     
     /**
      * 库存数量
      */
     private Integer stock;
+
+    /**
+     * 销量
+     */
+    private Integer sales;
     
     /**
-     * 商品图片URL
+     * 商品主图URL
      */
     private String imageUrl;
+
+    /**
+     * 商品图片列表
+     */
+    private String images;
+
+    /**
+     * 商品标签
+     */
+    private String tags;
     
     /**
      * 商品状态 1:上架 0:下架
      */
     private Integer status;
+
+    /**
+     * 是否热门
+     */
+    private Integer isHot;
+
+    /**
+     * 是否新品
+     */
+    private Integer isNew;
 }

@@ -1,6 +1,8 @@
 package com.aimall.admin.controller;
 
 import com.aimall.common.result.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +18,14 @@ import java.util.Map;
 @Slf4j
 @RestController
 @RequestMapping("/product")
+@Tag(name = "ProductManage", description = "B端商品管理接口")
 @RequiredArgsConstructor
 public class ProductManageController {
     
     /**
      * 获取商品列表（管理端）
      */
+    @Operation(summary = "获取商品列表（管理端）")
     @GetMapping("/list")
     public Result<?> getProductList(
             @RequestParam(defaultValue = "1") Integer page,
@@ -45,6 +49,7 @@ public class ProductManageController {
     /**
      * 创建商品
      */
+    @Operation(summary = "创建商品")
     @PostMapping
     public Result<?> createProduct(@RequestBody Object productDto) {
         log.info("Creating product: {}", productDto);
@@ -55,6 +60,7 @@ public class ProductManageController {
     /**
      * 更新商品
      */
+    @Operation(summary = "更新商品")
     @PutMapping("/{id}")
     public Result<?> updateProduct(@PathVariable Long id, @RequestBody Object productDto) {
         log.info("Updating product - id: {}, data: {}", id, productDto);
@@ -65,6 +71,7 @@ public class ProductManageController {
     /**
      * 删除商品
      */
+    @Operation(summary = "删除商品")
     @DeleteMapping("/{id}")
     public Result<?> deleteProduct(@PathVariable Long id) {
         log.info("Deleting product - id: {}", id);
@@ -75,6 +82,7 @@ public class ProductManageController {
     /**
      * 商品上架/下架
      */
+    @Operation(summary = "商品上架/下架")
     @PutMapping("/{id}/status")
     public Result<?> updateProductStatus(@PathVariable Long id, @RequestParam Integer status) {
         log.info("Updating product status - id: {}, status: {}", id, status);

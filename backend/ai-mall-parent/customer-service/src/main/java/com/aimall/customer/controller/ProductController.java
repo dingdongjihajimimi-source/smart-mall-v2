@@ -1,8 +1,11 @@
 package com.aimall.customer.controller;
 
 import com.aimall.common.result.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -11,12 +14,14 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/product")
+@Tag(name = "Product", description = "C端商品接口")
 @RequiredArgsConstructor
 public class ProductController {
     
     /**
      * 获取商品列表
      */
+    @Operation(summary = "获取商品列表")
     @GetMapping("/list")
     public Result<?> getProductList(
             @RequestParam(defaultValue = "1") Integer page,
@@ -30,6 +35,7 @@ public class ProductController {
     /**
      * 获取商品详情
      */
+    @Operation(summary = "获取商品详情")
     @GetMapping("/{id}")
     public Result<?> getProductDetail(@PathVariable Long id) {
         log.info("Getting product detail - id: {}", id);
@@ -40,6 +46,7 @@ public class ProductController {
     /**
      * 搜索商品
      */
+    @Operation(summary = "搜索商品")
     @GetMapping("/search")
     public Result<?> searchProducts(@RequestParam String keyword) {
         log.info("Searching products - keyword: {}", keyword);
