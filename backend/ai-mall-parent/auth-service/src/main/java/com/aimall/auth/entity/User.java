@@ -129,4 +129,10 @@ public class User implements Serializable {
     public MembershipTier getMembershipTierEnum() {
         return MembershipTier.fromCode(this.membershipTier);
     }
+
+    /**
+     * 邀请码 (非数据库字段)
+     */
+    @com.baomidou.mybatisplus.annotation.TableField(exist = false)
+    private String invitationCode;
 }

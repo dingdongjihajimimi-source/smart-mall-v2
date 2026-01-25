@@ -23,6 +23,12 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
+        <!-- Spring Web Key (Required for GlobalExceptionHandler) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
         <!-- Hutool -->
         <dependency>
             <groupId>cn.hutool</groupId>

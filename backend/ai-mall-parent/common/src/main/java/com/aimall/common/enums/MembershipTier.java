@@ -9,8 +9,9 @@ import lombok.Getter;
 public enum MembershipTier {
     
     BRONZE_MEMBER("BRONZE_MEMBER", "青铜会员", 0, 999),
-    GOLD_MEMBER("GOLD_MEMBER", "黄金会员", 1000, 4999),
-    DIAMOND_MEMBER("DIAMOND_MEMBER", "钻石会员", 5000, Integer.MAX_VALUE);
+    PLATINUM_MEMBER("PLATINUM_MEMBER", "白金会员", 1000, 4999),
+    DIAMOND_MEMBER("DIAMOND_MEMBER", "钻石会员", 5000, Integer.MAX_VALUE),
+    ADMIN("ADMIN", "管理员", -1, -1);
     
     private final String code;
     private final String description;
@@ -30,8 +31,8 @@ public enum MembershipTier {
     public static MembershipTier fromGrowth(int growth) {
         if (growth >= DIAMOND_MEMBER.minGrowth) {
             return DIAMOND_MEMBER;
-        } else if (growth >= GOLD_MEMBER.minGrowth) {
-            return GOLD_MEMBER;
+        } else if (growth >= PLATINUM_MEMBER.minGrowth) {
+            return PLATINUM_MEMBER;
         } else {
             return BRONZE_MEMBER;
         }

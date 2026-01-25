@@ -42,6 +42,7 @@ public class AdminSecurityConfig {
                 // Public endpoints
                 .requestMatchers(
                     "/admin/login",
+                    "/api/auth/**",
                     "/actuator/**",
                     "/swagger-ui/**",
                     "/v3/api-docs/**"

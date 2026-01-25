@@ -79,4 +79,12 @@ public class Result<T> implements Serializable {
     public static <T> Result<T> build(Integer code, String message, T data) {
         return new Result<>(code, message, data);
     }
+
+    public static <T> Result<T> failed(ResultCode resultCode) {
+        return new Result<>((int)resultCode.getCode(), resultCode.getMessage(), null);
+    }
+
+    public static <T> Result<T> failed(String message) {
+        return new Result<>(500, message, null);
+    }
 }

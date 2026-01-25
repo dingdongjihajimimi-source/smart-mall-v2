@@ -83,5 +83,18 @@ public class Product extends BaseEntity {
     /**
      * 是否新品
      */
+    /**
+     * 是否新品
+     */
     private Integer isNew;
+
+    /**
+     * Product Category ID
+     */
+    private Long productCategoryId;
+
+    /**
+     * Product Category Name
+     */
+    private String productCategoryName;
 }

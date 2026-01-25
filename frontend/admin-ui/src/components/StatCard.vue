@@ -22,7 +22,7 @@ interface Props {
   label: string
   value: number
   trend?: number
-  type?: 'primary' | 'success' | 'warning' | 'danger'
+  type?: 'primary' | 'success' | 'warning' | 'danger' | 'accent' | 'info'
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -101,6 +101,14 @@ onMounted(() => {
   &--danger::before {
     background: var(--danger-gradient);
   }
+  
+  &--accent::before {
+    background: var(--accent-gradient);
+  }
+  
+  &--info::before {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  }
 }
 
 .stat-icon {
@@ -130,6 +138,16 @@ onMounted(() => {
   .stat-card--danger & {
     background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
     color: var(--danger-color);
+  }
+  
+  .stat-card--accent & {
+    background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+    color: var(--accent-color);
+  }
+  
+  .stat-card--info & {
+    background: linear-gradient(135deg, rgba(116, 185, 255, 0.1) 0%, rgba(9, 132, 227, 0.1) 100%);
+    color: #0984e3;
   }
 }
 
@@ -167,6 +185,20 @@ onMounted(() => {
   
   .stat-card--danger & {
     background: var(--danger-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stat-card--accent & {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stat-card--info & {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
